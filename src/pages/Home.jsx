@@ -45,7 +45,7 @@ const features = [
 const Home = () => {
   const { latestProjects, isLoading, isError, error, refetch } = useProjects();
 
-  // Check if we have exactly 3 projects displayed
+  // `latestProjects` is sorted newest first and limited to three items.
   const hasThreeProjects = latestProjects.length === 3;
   const shouldShowViewAll = hasThreeProjects;
 
@@ -121,7 +121,7 @@ const Home = () => {
       <section className="py-24">
         <div className="container mx-auto px-4">
           <SectionHeading
-            title="Featured Projects"
+            title="Recent Projects"
             subtitle="A selection of my best work showcasing my skills in design and development."
           />
 

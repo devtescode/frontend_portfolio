@@ -15,12 +15,17 @@ export interface UploadProjectImageResult {
   project: Project;
 }
 
-/** Newest first, matching the legacy `src/lib/api.js` behaviour. */
+/** Newest first; older backend records use MongoDB ObjectId timestamps. */
+const getProjectTimestamp = (project: Project): number => {
+  const createdAt = project.createdAt ? Date.parse(project.createdAt) : Number.NaN;
+  if (Number.isFinite(createdAt)) return createdAt;
+
+  const objectIdTimestamp = Number.parseInt(project._id?.slice(0, 8) ?? "", 16) * 1000;
+  return Number.isFinite(objectIdTimestamp) ? objectIdTimestamp : 0;
+};
+
 const sortNewestFirst = (projects: Project[]): Project[] =>
-  [...projects].sort(
-    (a, b) =>
-      new Date(b.createdAt || b._id).getTime() - new Date(a.createdAt || a._id).getTime(),
-  );
+  [...projects].sort((a, b) => getProjectTimestamp(b) - getProjectTimestamp(a));
 
 export const fetchProjects = async (): Promise<Project[]> => {
   const { data } = await apiClient.get<Project[]>("/api/projects");
