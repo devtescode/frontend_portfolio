@@ -59,7 +59,8 @@ const About = () => {
             <img
               src={Image}
               alt="Portrait of Teslim Agboola"
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              // h-full
+              className="absolute inset-0 w-full  object-cover object-center"
             />
           </div>
 
