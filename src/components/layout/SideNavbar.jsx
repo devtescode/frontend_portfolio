@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { 
   Home, 
   User, 
-  Sparkles,
   FolderOpen, 
   Mail, 
   Download,
@@ -12,7 +11,8 @@ import {
   Sun,
   Moon,
   Menu,
-  X
+  X,
+  Code2
 } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import {
@@ -24,7 +24,7 @@ import {
 const navLinks = [
   { name: 'Home', path: '/', icon: Home },
   { name: 'About', path: '/about', icon: User },
-  { name: 'Skills', path: '/skills', icon: Sparkles },
+  { name: 'Skills', path: '/skills', icon: Code2 },
   { name: 'Projects', path: '/projects', icon: FolderOpen },
   { name: 'Contact', path: '/contact', icon: Mail },
 ];

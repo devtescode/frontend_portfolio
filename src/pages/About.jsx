@@ -2,7 +2,7 @@ import { Download, MapPin, Briefcase, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Layout from '@/components/layout/Layout';
 import SectionHeading from '@/components/ui/SectionHeading';
-import Image from "../../public/portfolio.webp"
+import Image from "/portfolio.webp"
 import { CalendarIcon, MapPinIcon } from '@heroicons/react/24/solid';
 
 
